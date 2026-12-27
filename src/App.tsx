@@ -3,7 +3,8 @@ import { catalogue } from "./catalogue.ts";
 import { Catalogue } from "./components/Catalogue.tsx";
 import { CarteProduit } from "./components/CarteProduit.tsx";
 import { Entete } from "./components/Entete.tsx";
-import { ajouterAuPanier, nombreArticles } from "./panier.ts";
+import { Panier } from "./components/Panier.tsx";
+import { ajouterAuPanier, nombreArticles, retirerDuPanier } from "./panier.ts";
 import type { LignePanier, Produit } from "./type.ts";
 
 function App() {
@@ -13,6 +14,10 @@ function App() {
     setPanier(ajouterAuPanier(panier, produit));
   }
 
+  function retirer(idProduit: number): void {
+    setPanier(retirerDuPanier(panier, idProduit));
+  }
+
   return (
     <>
       <Entete nombreArticles={nombreArticles(panier)} />
@@ -20,7 +25,8 @@ function App() {
         <section>
           <Catalogue produits={catalogue} onAjouter={ajouter} />
         </section>
-        <aside className="panier">
+        <aside className="Panier">
+        <Panier lignes={panier} onRetirer={retirer} />
           <h2>Mon panier</h2>
         </aside>
       </main>
